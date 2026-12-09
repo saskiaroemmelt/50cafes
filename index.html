@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>Pasaporte del Café</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F4A3E">
+<meta name="color-scheme" content="light">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pasaporte">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@500;700&display=swap">
+<style>
+:root {
+  /* Papel y tinta, como el librito impreso: una columna, botones grandes para el pulgar. */
+  --paper: #F5EEE0; --card: #FFFCF5; --ink: #2A1A12; --muted: #6B5545;
+  --green: #1F4A3E; --terra: #A8512F; --line: #8C7767; --sand: #EBDFC6;
+  --display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.5 var(--body); }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; color: var(--green); line-height: 1.1; text-wrap: balance; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--terra); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.label { font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+svg.g { display: block; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+<style>
+/* Encabezado, ilustración y progreso */
+.app { max-width: 560px; margin: 0 auto; padding: 0 16px calc(104px + env(safe-area-inset-bottom)); }
+.top { display: flex; align-items: center; gap: 14px; padding: calc(18px + env(safe-area-inset-top)) 0 6px; }
+.top svg { flex: none; width: 56px; height: 56px; }
+.eyebrow { font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--terra); }
+.top h1 { font-size: 30px; }
+.hero { margin-top: 6px; }
+.hero svg { display: block; width: 100%; height: auto; }
+.banner { margin: 12px 0 0; padding: 10px 12px; border: 1.5px solid var(--terra); background: var(--card); font-size: 14px; }
+.progress { margin-top: 14px; padding: 16px; background: var(--card); border: 1.5px solid var(--line); }
+.count-row { display: flex; align-items: baseline; gap: 10px; }
+.count { font: 700 52px/1 var(--display); color: var(--terra); font-variant-numeric: tabular-nums; }
+.of { font-size: 16px; color: var(--muted); }
+.track { margin-top: 12px; height: 12px; background: var(--paper); border: 1.5px solid var(--green); }
+.fill { height: 100%; width: 0; background: var(--green); transition: width .4s ease; }
+.next { margin-top: 10px; font-size: 14px; color: var(--muted); }
+.medals { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.medal { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; min-width: 0; }
+.ring { width: 54px; height: 54px; display: grid; place-items: center; border-radius: 50%; border: 3px dashed var(--line); font: 700 20px/1 var(--display); color: var(--muted); }
+.medal.done .ring { border-style: solid; border-color: var(--medal); color: var(--medal); background: var(--card); }
+.medal.done .ring svg { width: 30px; height: 30px; }
+.medal .mname { font-size: 14px; line-height: 18px; font-weight: 700; }
+.medal .reward { font-size: 12px; line-height: 16px; color: var(--muted); overflow-wrap: anywhere; }
+.beans { display: flex; align-items: center; gap: 10px; color: var(--terra); margin: 18px 0 0; }
+.beans::before, .beans::after { content: ''; flex: 1; border-top: 1.5px solid var(--line); }
+.beans svg { width: 22px; height: 22px; }
+.beans svg:nth-child(2) { transform: rotate(60deg) scale(1.15); }
+.beans svg:nth-child(3) { transform: rotate(-40deg); }
+</style>
+<style>
+/* Lista y muro de fotos */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chip { min-height: 44px; padding: 0 14px; border: 1.5px solid var(--green); background: transparent; color: var(--green); font-weight: 500; border-radius: 22px; }
+.chip[aria-pressed="true"] { background: var(--green); color: var(--paper); }
+.search { display: block; margin-top: 10px; }
+.search input { width: 100%; min-height: 44px; padding: 0 12px; border: 1.5px solid var(--line); background: var(--card); border-radius: 0; }
+.list { list-style: none; margin: 14px 0 0; padding: 0; border-top: 2px solid var(--green); }
+.list li { border-bottom: 1px solid var(--line); }
+.list li.zone { display: flex; justify-content: space-between; align-items: baseline; padding: 22px 0 6px; border-bottom: 2px solid var(--green); }
+.list li.zone:first-child { padding-top: 14px; }
+.zone h3 { font: 700 13px/1.2 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--terra); }
+.zone .zc { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.row { width: 100%; min-height: 72px; display: grid; grid-template-columns: 40px minmax(0, 1fr) 56px; gap: 12px; align-items: center; padding: 10px 0; background: none; border: 0; text-align: left; }
+.num { font: 700 22px/1 var(--display); color: var(--terra); font-variant-numeric: tabular-nums; }
+.name { display: block; font: 700 18px/1.2 var(--display); color: var(--green); }
+.meta { display: block; margin-top: 2px; font-size: 14px; line-height: 20px; color: var(--muted); overflow-wrap: anywhere; }
+.tag { display: inline-block; margin-left: 8px; padding: 0 6px; vertical-align: 2px; font: 700 11px/18px var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--terra); border: 1px solid var(--terra); }
+.mark { width: 52px; height: 52px; display: grid; place-items: center; }
+.mark.empty { border: 1.5px dashed var(--line); border-radius: 50%; color: var(--line); }
+.mark.empty svg { width: 26px; height: 26px; opacity: .8; }
+.mark.check { border-radius: 50%; background: var(--green); color: var(--paper); }
+.mark img { width: 52px; height: 52px; object-fit: cover; border: 1.5px solid var(--line); background: var(--card); }
+.none { margin-top: 16px; padding: 16px; border: 1.5px dashed var(--line); color: var(--muted); }
+.art-empty { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; margin-top: 22px; padding: 12px 16px 20px; border: 1.5px dashed var(--line); color: var(--muted); }
+.art-empty svg { width: 160px; height: auto; }
+.view-title { margin-top: 22px; font-size: 26px; }
+.view-sub { margin-top: 4px; color: var(--muted); font-size: 14px; }
+.wall { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; }
+.polaroid { width: 100%; display: block; padding: 8px 8px 10px; background: var(--card); border: 1px solid var(--line); box-shadow: 0 2px 0 rgba(42, 26, 18, .12); text-align: left; }
+.wall li:nth-child(even) .polaroid { transform: rotate(1.2deg); }
+.wall li:nth-child(odd) .polaroid { transform: rotate(-1deg); }
+.polaroid img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--paper); }
+.polaroid .cap { display: block; margin-top: 8px; font: 700 15px/1.2 var(--display); color: var(--green); }
+.polaroid .when { display: block; font-size: 12px; line-height: 16px; color: var(--muted); }
+.foot { margin-top: 28px; display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--muted); font: 500 italic 15px/1.3 var(--display); }
+.foot svg { width: 190px; height: auto; }
+/* Ranking */
+.rank-list { list-style: none; margin: 14px 0 0; padding: 0; border-top: 2px solid var(--green); }
+.rank-list li { border-bottom: 1px solid var(--line); }
+.rk { width: 100%; min-height: 68px; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; background: none; border: 0; text-align: left; }
+.badge { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; font: 700 22px/1 var(--display); color: var(--terra); font-variant-numeric: tabular-nums; }
+.badge.medal { background: var(--bg); color: var(--paper); border: 2px solid var(--green); font-size: 20px; }
+.mini-stars { display: flex; gap: 1px; }
+.mini-stars svg { width: 14px; height: 14px; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linejoin: round; }
+.mini-stars svg.on { fill: var(--terra); stroke: var(--terra); }
+#rank-note { margin-top: 12px; }
+#rank-opts { gap: 6px; }
+#rank-opts .chip { padding: 0 11px; font-size: 15px; }
+main > section { scroll-margin-top: 8px; }
+</style>
+<style>
+/* Respaldo, pestañas y diálogos */
+.card { margin-top: 16px; padding: 16px; background: var(--card); border: 1.5px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+.card h3 { font-size: 20px; }
+.card p, .card li { font-size: 15px; }
+.card ul { margin: 0; padding-left: 20px; }
+.card .with-art { display: grid; grid-template-columns: minmax(0, 1fr) 76px; gap: 12px; align-items: start; }
+.card .with-art svg { width: 76px; height: auto; }
+.card .with-art > div { display: flex; flex-direction: column; gap: 10px; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { min-height: 48px; padding: 0 18px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 2px solid var(--green); background: var(--green); color: var(--paper); font-weight: 700; border-radius: 0; text-decoration: none; }
+.btn.ghost { background: transparent; color: var(--green); }
+.btn.danger { border-color: var(--terra); color: var(--terra); background: transparent; }
+.btn[disabled] { opacity: .5; cursor: default; }
+.linkbtn { align-self: flex-start; min-height: 44px; padding: 0; background: none; border: 0; color: var(--terra); font-weight: 700; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.small { font-size: 13px; line-height: 18px; color: var(--muted); }
+.tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--paper); border-top: 2px solid var(--green); padding-bottom: env(safe-area-inset-bottom); }
+.tab { min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: none; border: 0; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--muted); }
+.tab[aria-current="page"] { color: var(--green); font-weight: 700; box-shadow: inset 0 3px 0 var(--terra); }
+.overlay { position: fixed; inset: 0; z-index: 30; display: flex; align-items: flex-end; justify-content: center; background: rgba(42, 26, 18, .5); }
+.sheet { width: 100%; max-width: 560px; max-height: 94vh; max-height: 94dvh; overflow-y: auto; overscroll-behavior: contain; background: var(--paper); padding: 18px 16px calc(24px + env(safe-area-inset-bottom)); border-top: 4px solid var(--green); display: flex; flex-direction: column; gap: 16px; }
+.sheet-head { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 10px; align-items: start; }
+.sheet-head .num { font-size: 30px; padding-top: 2px; }
+.sheet-head h2 { font-size: 26px; }
+.x { width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 1.5px solid var(--line); color: var(--ink); }
+.maplink { display: inline-block; margin-top: 6px; color: var(--green); font-weight: 700; font-size: 14px; }
+.photo { padding: 10px 10px 14px; background: var(--card); border: 1.5px solid var(--line); display: flex; flex-direction: column; gap: 12px; }
+.photo-area { width: 100%; aspect-ratio: 4 / 3; display: grid; place-items: center; align-content: center; gap: 6px; border: 1.5px dashed var(--muted); color: var(--muted); overflow: hidden; background: var(--paper); }
+.photo-area img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo-area svg { width: 44px; height: 44px; }
+.field { display: flex; flex-direction: column; gap: 4px; border: 0; padding: 0; margin: 0; min-width: 0; }
+.field input[type="date"], .field input[type="text"], .field textarea, .field select { width: 100%; min-height: 48px; padding: 8px 12px; border: 1.5px solid var(--line); background: var(--card); border-radius: 0; }
+.field textarea { min-height: 96px; resize: vertical; }
+.rates { display: flex; flex-direction: column; gap: 2px; }
+.rate { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 8px; border-bottom: 1px dotted var(--line); }
+.rate:last-child { border-bottom: 0; }
+.rate-name { font-weight: 700; }
+.rate.total .rate-name { color: var(--terra); }
+.stars { display: flex; }
+.star { width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; }
+.star svg { width: 28px; height: 28px; fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; }
+.star.on svg { fill: var(--terra); stroke: var(--terra); }
+.actions { display: flex; flex-direction: column; gap: 10px; }
+.dlg { width: 100%; max-width: 560px; max-height: 94vh; max-height: 94dvh; overflow-y: auto; margin: 0; background: var(--paper); border-top: 4px solid var(--green); padding: 22px 16px calc(24px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 14px; }
+.dlg h2 { font-size: 30px; }
+.dlg .art { display: flex; justify-content: center; }
+.dlg .art svg { width: 100%; max-width: 300px; height: auto; }
+.dlg .art.medal svg { max-width: 190px; }
+.rules { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.rules li { display: flex; gap: 12px; align-items: baseline; }
+.rules b { font: 700 24px/1 var(--display); color: var(--terra); width: 22px; flex: none; }
+.err { color: var(--terra); font-weight: 700; font-size: 14px; }
+#toast { position: fixed; left: 16px; right: 16px; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 40; pointer-events: none; display: flex; justify-content: center; }
+#toast span { background: var(--ink); color: var(--paper); padding: 10px 14px; font-size: 14px; max-width: 520px; }
+@media (min-width: 700px) { .overlay { align-items: center; } .sheet, .dlg { border: 4px solid var(--green); } }
+</style>
+</head>
+<body>
+<!-- Dibujos reutilizables -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-cup" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2 2 0 0 1 0 4H16"/><path d="M4 21h14"/><path d="M9 3v3M12.5 3v3"/></g></symbol>
+    <symbol id="i-bean" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" transform="rotate(35 12 12)"><ellipse cx="12" cy="12" rx="5.5" ry="8.5"/><path d="M12 3.5C8.5 8 15.5 16 12 20.5"/></g></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2.5h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></g></symbol>
+    <symbol id="i-croissant" viewBox="0 0 60 30"><g fill="#E6C28A" stroke="#1F4A3E" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="9" cy="22" rx="8" ry="5" transform="rotate(-35 9 22)"/><ellipse cx="51" cy="22" rx="8" ry="5" transform="rotate(35 51 22)"/><ellipse cx="19" cy="16" rx="10" ry="8" transform="rotate(-20 19 16)"/><ellipse cx="41" cy="16" rx="10" ry="8" transform="rotate(20 41 16)"/><ellipse cx="30" cy="13" rx="11" ry="9"/></g></symbol>
+  </defs>
+</svg>
+<div id="shell">
+  <div class="app" id="app">
+    <header class="top">
+      <svg viewBox="0 0 120 120" fill="none" stroke="#1F4A3E" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="60" cy="60" r="57" stroke-width="2.5"/><circle cx="60" cy="60" r="51" stroke-width="1"/>
+        <g stroke-width="3" transform="translate(0 -6)"><path d="M32 58H84V74C84 87 74 97 58 97C42 97 32 87 32 74Z"/><path d="M84 64H89C96 64 96 80 87 80H83"/><path d="M26 104H90"/><path d="M46 48C42 42 50 38 46 32"/><path d="M58 48C54 42 62 38 58 32"/><path d="M70 48C66 42 74 38 70 32"/></g>
+      </svg>
+      <div>
+        <p class="eyebrow">Buenos Aires</p>
+        <h1>Pasaporte del Café</h1>
+      </div>
+    </header>
+    <div class="hero" id="hero" aria-hidden="true"></div>
+    <noscript><p class="banner">Esta página necesita JavaScript.</p></noscript>
+    <p class="banner" id="banner" hidden></p>
+
+    <section class="progress" aria-label="Progreso">
+      <div class="count-row"><span class="count" id="count">0</span><span class="of">de 50 cafés</span></div>
+      <div class="track" id="track" role="progressbar" aria-label="Cafés visitados" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0"><div class="fill" id="fill"></div></div>
+      <p class="next" id="next"></p>
+      <ul class="medals" id="medals"></ul>
+    </section>
+
+    <main>
+      <section id="view-cafes" aria-label="Cafés">
+        <div class="filters" id="filters" role="group" aria-label="Filtro"></div>
+        <label class="search"><span class="sr-only">Buscar café</span><input id="q" type="search" placeholder="Buscar café o calle" autocomplete="off"></label>
+        <ul class="list" id="list"></ul>
+        <p class="none" id="none" hidden>No se encontró nada. Probá con otro filtro.</p>
+      </section>
+
+      <section id="view-wall" aria-label="Muro de fotos" hidden>
+        <h2 class="view-title">Muro de fotos</h2>
+        <p class="view-sub">Cada café que visites suma su foto acá.</p>
+        <div class="beans" id="beans-wall"></div>
+        <ul class="wall" id="wall"></ul>
+        <div class="art-empty" id="wall-empty" hidden><div id="wall-art"></div><p>Todavía no hay fotos. El primer café te está esperando.</p></div>
+      </section>
+
+      <section id="view-ranking" aria-label="Ranking de cafés" hidden>
+        <h2 class="view-title">Nuestro ranking</h2>
+        <p class="view-sub">Los cafés visitados, ordenados según tus calificaciones.</p>
+        <div class="beans" id="beans-rank"></div>
+        <div class="filters" id="rank-opts" role="group" aria-label="Ordenar por"></div>
+        <ol class="rank-list" id="rank-list"></ol>
+        <p class="small" id="rank-note" hidden></p>
+        <div class="art-empty" id="rank-empty" hidden><div id="rank-art"></div><p id="rank-empty-text"></p></div>
+      </section>
+
+      <section id="view-backup" aria-label="Respaldo" hidden>
+        <h2 class="view-title">Respaldo</h2>
+        <div class="beans" id="beans-backup"></div>
+        <div class="card">
+          <div class="with-art">
+            <div>
+              <h3>Tus fotos y registros</h3>
+              <p>Todo se guarda solo en este celular, en este navegador. Hacé un respaldo de vez en cuando, por ejemplo cada cinco cafés.</p>
+            </div>
+            <div id="moka-art" aria-hidden="true"></div>
+          </div>
+          <div class="btns">
+            <button class="btn" id="b-export" type="button">Guardar respaldo</button>
+            <label class="btn ghost" for="b-import">Cargar respaldo</label>
+            <input class="sr-only" id="b-import" type="file" accept="application/json,.json">
+          </div>
+          <p class="small" id="storage-info"></p>
+        </div>
+        <div class="card">
+          <h3>Como app en la pantalla de inicio</h3>
+          <ul>
+            <li>iPhone: en Safari, tocá el botón de compartir y elegí «Agregar a inicio».</li>
+            <li>Android: en Chrome, abrí el menú de los tres puntos y elegí «Instalar app» o «Agregar a la pantalla principal».</li>
+          </ul>
+          <p class="small"><b>Instalala antes de cargar tus primeros cafés:</b> en el iPhone, Safari y la app guardan los datos por separado. Además, Safari puede borrar los datos de sitios que hace mucho no se abren. Como app en la pantalla de inicio eso no pasa.</p>
+        </div>
+        <div class="card">
+          <h3>Reglas del juego</h3>
+          <div class="btns"><button class="btn ghost" id="b-rules" type="button">Verlas de nuevo</button></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <svg viewBox="0 0 190 44" aria-hidden="true">
+        <use href="#i-croissant" x="6" y="8" width="62" height="31"/>
+        <use href="#i-cup" x="80" y="4" width="34" height="34" color="#1F4A3E"/>
+        <use href="#i-bean" x="126" y="10" width="22" height="22" color="#A8512F"/>
+        <use href="#i-bean" x="150" y="16" width="18" height="18" color="#A8512F"/>
+      </svg>
+      <p>Un café en cada rincón.</p>
+    </footer>
+  </div>
+
+  <nav class="tabbar" id="tabbar" aria-label="Secciones">
+    <button class="tab" type="button" data-tab="cafes" aria-current="page">
+      <svg width="24" height="24" aria-hidden="true" style="color:currentColor"><use href="#i-cup"/></svg>
+      <span>Cafés</span>
+    </button>
+    <button class="tab" type="button" data-tab="wall">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><rect x="7" y="6" width="10" height="9"/></svg>
+      <span>Fotos</span>
+    </button>
+    <button class="tab" type="button" data-tab="ranking">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v6a4 4 0 0 1-8 0z"/><path d="M8 6H5v1.5A2.5 2.5 0 0 0 7.5 10H8M16 6h3v1.5a2.5 2.5 0 0 1-2.5 2.5H16"/><path d="M12 14v4M8.5 20h7"/></svg>
+      <span>Ranking</span>
+    </button>
+    <button class="tab" type="button" data-tab="backup">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19h14"/></svg>
+      <span>Respaldo</span>
+    </button>
+  </nav>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+'use strict';
+
+/* ---------- Ajustes para personalizar ---------- */
+// Nombres para el vale de bienvenida. Si quedan vacíos, solo aparece el texto.
+const GIFT = { to: '', from: '' };
+// Premios en cada hito. Si quedan vacíos, solo hay felicitaciones.
+const MILESTONES = [
+  { n: 10, name: 'Bronce', color: '#A8672F', reward: '' },
+  { n: 25, name: 'Plata',  color: '#6F7F86', reward: '' },
+  { n: 50, name: 'Oro',    color: '#9A7A1E', reward: '' },
+];
+
+/* ---------- Los 50 cafés: [Nº, nombre, barrio o null, dirección o null] ---------- */
+// Zonas de la lista: [primer Nº, nombre]
+const ZONES = [[1, 'Saavedra'], [5, 'Núñez'], [11, 'Belgrano'], [20, 'Palermo'], [32, 'Colegiales'], [38, 'Chacarita'], [42, 'Vicente López · Olivos · San Isidro']];
+const CAFES = [
+  [1,'La Kitchen','Saavedra','Núñez 3400'],
+  [2,'Bilbo Saavedra','Saavedra','Crisólogo Larralde 6293'],
+  [3,'Café Miller','Saavedra','Miller 4450'],
+  [4,'Gorrión','Saavedra','Pinto 4495'],
+  [5,'Café Razo','Núñez','Besares 2299'],
+  [6,'Siba','Núñez','Vuelta de Obligado 2613'],
+  [7,'Báltica','Núñez','Quesada 1798'],
+  [8,'Cuadra Núñez','Núñez',"O'Higgins 3202"],
+  [9,'Zuka','Núñez','Grecia 3437'],
+  [10,'Öss Kaffe','Núñez','Franklin D. Roosevelt'],
+  [11,'All Saints Café','Belgrano','Ciudad de la Paz 2298'],
+  [12,'Shelter Coffee Belgrano','Belgrano','Virrey Loreto 2035'],
+  [13,'Cuervo Café Belgrano','Belgrano','Juramento 1284'],
+  [14,"Togni's Café",'Belgrano','Blanco Encalada 1675'],
+  [15,'Macana','Belgrano','Ciudad de la Paz 2214'],
+  [16,'Nano Café','Belgrano','Arcos 1514'],
+  [17,'Cruasán',null,'Av. Olazábal 3827'],
+  [18,'Cofi Jaus Belgrano','Belgrano','Montañeses 1879'],
+  [19,'Borja Café','Belgrano','Juramento 2800'],
+  [20,'Negro El Salvador','Palermo','El Salvador 4200'],
+  [21,'Ciro','Palermo','Uriarte 2106'],
+  [22,'Ninina','Palermo','Gorriti 4738'],
+  [23,'LAB Tostadores','Palermo','Humboldt 1542'],
+  [24,'Juani Café','Palermo','Gorriti 4399'],
+  [25,'Kajú Café','Palermo','Guatemala 4665'],
+  [26,'Mulata','Palermo','Nicaragua 4451'],
+  [27,'Casa Dingo','Palermo','Armenia 1908'],
+  [28,'Corto Maltés','Palermo','Mario Bravo 1195'],
+  [29,'Moshu Treehouse','Palermo','Guatemala 4570'],
+  [30,'Rotondo','Palermo','Av. Cerviño 3907'],
+  [31,'Usina Cafetera','Palermo','Costa Rica 5545'],
+  [32,'Clorindo','Colegiales','Av. Álvarez Thomas 758'],
+  [33,'Tres','Colegiales','Teodoro García 2806'],
+  [34,'Jauría Café','Colegiales','Céspedes 2457'],
+  [35,'La Noire','Colegiales','Virrey Loreto 3302'],
+  [36,'Verdín','Colegiales','Zapiola 1514'],
+  [37,'Room Speciality Coffee',null,'3 de Febrero 4835'],
+  [38,'Blind Café','Chacarita','Fraga 316'],
+  [39,'Cuervo Café Chacarita','Chacarita','Guevara 393'],
+  [40,'Jungla Café','Chacarita','Guevara y Concepción Arenal'],
+  [41,'Barragán',null,'Nicasio Oroño 1195'],
+  [42,'Zulu Haus','La Lucila','Salvador Debenedetti 635'],
+  [43,'Malagrino','Olivos','Corrientes 321'],
+  [44,'Zarpado Olivos','Olivos','Cmte. Leonardo Rosales 2419'],
+  [45,'Herbario Café','Olivos','J. B. Alberdi 905'],
+  [46,'Vive Café Vicente López','Vicente López',null],
+  [47,'Shelter Coffee Martínez','Martínez','Av. del Libertador 13131'],
+  [48,'Cuadra San Isidro','San Isidro','Dardo Rocha 1074'],
+  [49,'Lattente Vicente López','Vicente López',null],
+  [50,'Blu Café','San Isidro','Juan Bautista Lasalle 441'],
+].map(([n, name, barrio, addr]) => ({ n, name, barrio, addr }));
+const BASE = new Map(CAFES.map(c => [c.n, c]));
+
+/* ---------- Sugerencias de reemplazo (cafés de la Ciudad que no están en la lista) ---------- */
+const RESERVE = [
+  ['r01','Casa Buffalo','Villa Crespo','Lavalleja 621'],
+  ['r02','Café Nómada','Villa Crespo','Malabia 806'],
+  ['r03','Fraterno','Villa Crespo','Aráoz 967'],
+  ['r04','PIÚ Café','Villa Crespo','Vera 256'],
+  ['r05','Barine','Palermo','Soler 4658'],
+  ['r06','Al Diablo Coffee Roasters','Palermo','Costa Rica 4752'],
+  ['r07','TERRASOHO','Palermo','Gorriti 4563'],
+  ['r08','Juani Café','Palermo','Gorriti 4399'],
+  ['r09','Ciao Cacao','Palermo','Arévalo 1506'],
+  ['r10','Porta Negra','Villa Urquiza','Av. Mendoza 5242'],
+  ['r11','Usina Cafetera','Núñez','Franklin D. Roosevelt 1897'],
+  ['r12','London City','Monserrat','Av. de Mayo 599'],
+  ['r13','La Giralda','San Nicolás','Av. Corrientes 1453'],
+  ['r14','Colonial Bar','Monserrat','Av. Belgrano 599'],
+].map(([id, name, barrio, addr]) => ({ id, name, barrio, addr }));
+
+const RATE = [
+  { key: 'ambiente', label: 'Ambiente' },
+  { key: 'cafe',     label: 'Café' },
+  { key: 'servicio', label: 'Servicio' },
+  { key: 'general',  label: 'General' },
+];
+
+/* ---------- Ayudas ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+function el(tag, props = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (v === undefined || v === null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k === 'text') e.textContent = v;
+    else if (k.startsWith('on') && typeof v === 'function') e.addEventListener(k.slice(2), v);
+    else if (v === true) e.setAttribute(k, '');
+    else e.setAttribute(k, String(v));
+  }
+  for (const kid of kids.flat()) {
+    if (kid === null || kid === undefined || kid === false) continue;
+    e.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+  }
+  return e;
+}
+// Íconos y dibujos: solo texto fijo del programa, nunca datos de la persona.
+function svgEl(markup) { const t = document.createElement('template'); t.innerHTML = markup.trim(); return t.content.firstElementChild; }
+const use = (id, size) => svgEl(`<svg class="g" width="${size}" height="${size}" aria-hidden="true"><use href="#${id}"/></svg>`);
+const SVG = {
+  close: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  check: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg>',
+  star: '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2.5 15.1,8.8 22,9.8 17,14.6 18.2,21.5 12,18.2 5.8,21.5 7,14.6 2,9.8 8.9,8.8"/></svg>',
+};
+const icon = name => svgEl(SVG[name]);
+const pad = n => String(n).padStart(2, '0');
+const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+function fmtDate(iso) {
+  if (!iso) return '';
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString('es-AR', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim();
+const cafesWord = n => n === 1 ? '1 café' : `${n} cafés`;
+function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* da igual */ } }
+let toastTimer = 0;
+function toast(msg) {
+  const t = $('#toast');
+  t.replaceChildren(el('span', { text: msg }));
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.replaceChildren(), 3800);
+}
+const mapsUrl = c => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${c.name} ${c.addr || ''} ${c.barrio || ''} Buenos Aires`.replace(/\s+/g, ' ').trim());
+const clampStar = v => Math.max(0, Math.min(5, Math.round(Number(v) || 0)));
+
+/* ---------- Dibujos ---------- */
+const C = { G: '#1F4A3E', T: '#A8512F', CARD: '#FFFCF5', SAND: '#EBDFC6', TAN: '#D9C9A8', LEAF: '#9DB8A8', PAPER: '#F5EEE0' };
+const STROKE = `stroke="${C.G}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"`;
+
+function heroSVG() {
+  const win = (x, y) => `<rect x="${x}" y="${y}" width="6" height="9" fill="${C.CARD}" stroke="${C.G}" stroke-width="1.4"/>`;
+  let stripes = '';
+  const tx = 226, tw = 110 / 6, bx = 216, bw = 130 / 6;
+  for (let i = 0; i < 6; i++) {
+    const t0 = tx + tw * i, t1 = t0 + tw, b0 = bx + bw * i, b1 = b0 + bw;
+    stripes += `<path d="M${t0.toFixed(1)} 50 L${t1.toFixed(1)} 50 L${b1.toFixed(1)} 68 Q${((b0 + b1) / 2).toFixed(1)} 77 ${b0.toFixed(1)} 68 Z" fill="${i % 2 ? C.CARD : C.T}" ${STROKE} stroke-width="1.5"/>`;
+  }
+  return `<svg viewBox="0 0 360 120" role="presentation" focusable="false">
+    <circle cx="318" cy="13" r="7" fill="${C.T}" opacity=".35"/>
+    <path d="M168 26 q3 -4 6 0 q3 -4 6 0 M186 38 q2.5 -3 5 0 q2.5 -3 5 0 M104 20 q3 -4 6 0 q3 -4 6 0" fill="none" stroke="${C.G}" stroke-width="1.4" stroke-linecap="round"/>
+    <rect x="4" y="54" width="46" height="5" fill="${C.CARD}" ${STROKE}/><rect x="6" y="59" width="42" height="49" fill="${C.SAND}" ${STROKE}/>
+    ${[13, 26, 39].map(x => win(x, 67) + win(x, 85)).join('')}
+    <rect x="50" y="36" width="46" height="5" fill="${C.CARD}" ${STROKE}/><rect x="52" y="41" width="42" height="67" fill="${C.SAND}" ${STROKE}/>
+    ${[60, 76].map(x => win(x, 50) + win(x, 66) + win(x, 82)).join('')}
+    <path d="M112 108 V84" ${STROKE}/><circle cx="112" cy="74" r="15" fill="${C.LEAF}" ${STROKE}/>
+    <rect x="140" y="102" width="20" height="6" fill="${C.CARD}" ${STROKE}/>
+    <path d="M144 102 L148 30 L150 14 L152 30 L156 102 Z" fill="${C.CARD}" ${STROKE}/><rect x="149" y="38" width="2" height="6" fill="${C.G}"/>
+    <path d="M172 58 L195 38 L218 58 Z" fill="${C.T}" ${STROKE}/><rect x="176" y="58" width="38" height="50" fill="${C.SAND}" ${STROKE}/>
+    ${[184, 200].map(x => win(x, 68) + win(x, 84)).join('')}
+    <rect x="218" y="22" width="126" height="7" fill="${C.CARD}" ${STROKE}/><rect x="222" y="29" width="118" height="79" fill="${C.SAND}" ${STROKE}/>
+    <rect x="258" y="33" width="54" height="14" rx="2" fill="${C.G}"/>
+    <text x="285" y="44" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="700" font-size="11" letter-spacing="2" fill="${C.PAPER}">CAFÉ</text>
+    ${stripes}
+    <rect x="232" y="82" width="52" height="26" fill="${C.CARD}" ${STROKE} stroke-width="1.5"/>
+    <use href="#i-cup" x="238" y="88" width="16" height="16" color="${C.T}"/><use href="#i-cup" x="262" y="88" width="16" height="16" color="${C.G}"/>
+    <rect x="294" y="80" width="32" height="28" fill="${C.G}" ${STROKE} stroke-width="1.5"/><rect x="299" y="85" width="22" height="12" fill="${C.CARD}" opacity=".85"/>
+    <path d="M352 108 V44" ${STROKE}/><circle cx="352" cy="39" r="5" fill="#F3D9A0" ${STROKE}/>
+    <rect x="0" y="108" width="360" height="12" fill="${C.SAND}"/><path d="M0 108 H360" stroke="${C.G}" stroke-width="2.5"/>
+  </svg>`;
+}
+
+function tableSVG() {
+  const cup = (cx, side) => {
+    const l = cx - 18, r = cx + 18;
+    const handle = side === 'l'
+      ? `M${l} 75 H${l - 5} Q${l - 12} 75 ${l - 12} 83 Q${l - 12} 89 ${l - 4} 89 H${l + 2}`
+      : `M${r} 75 H${r + 5} Q${r + 12} 75 ${r + 12} 83 Q${r + 12} 89 ${r + 4} 89 H${r - 2}`;
+    const steam = [-9, 0, 9].map(dx => `<path d="M${cx + dx} 62 q-4 -5 0 -10 q4 -5 0 -10" fill="none" stroke="${C.G}" stroke-width="1.8" stroke-linecap="round"/>`).join('');
+    return `${steam}<ellipse cx="${cx}" cy="96" rx="27" ry="6" fill="${C.CARD}" ${STROKE} stroke-width="1.6"/>
+      <path d="${handle}" fill="none" ${STROKE} stroke-width="2.4"/>
+      <path d="M${l} 70 H${r} V78 Q${r} 94 ${cx} 94 Q${l} 94 ${l} 78 Z" fill="${C.CARD}" ${STROKE}/>
+      <ellipse cx="${cx}" cy="70" rx="18" ry="4" fill="#6B4331" ${STROKE} stroke-width="1.5"/>`;
+  };
+  return `<svg viewBox="0 0 300 126" role="presentation" focusable="false">
+    <path d="M24 101 v6 a126 11 0 0 0 252 0 v-6" fill="${C.TAN}" ${STROKE}/>
+    <path d="M60 114 L52 124 M240 114 L248 124 M150 117 V125" ${STROKE}/>
+    <ellipse cx="150" cy="101" rx="126" ry="11" fill="${C.SAND}" ${STROKE}/>
+    ${cup(80, 'l')}${cup(220, 'r')}
+    <ellipse cx="150" cy="97" rx="30" ry="7" fill="${C.CARD}" ${STROKE} stroke-width="1.6"/>
+    <use href="#i-croissant" x="121" y="72" width="58" height="29"/>
+    <path d="M150 62 C141 55 141 46 147 46 C149.500 46 150 48.500 150 49 C150 48.500 150.500 46 153 46 C159 46 159 55 150 62 Z" fill="${C.T}" ${STROKE} stroke-width="1.5"/>
+  </svg>`;
+}
+
+function medalSVG(color, n) {
+  const bits = [[16, 30, -20, C.T, 'r'], [120, 22, 25, C.G, 'r'], [10, 78, 40, color, 'c'], [128, 70, -30, C.T, 'c'], [36, 12, 10, color, 'r'], [106, 40, -15, color, 'r'], [24, 118, 15, C.G, 'c'], [120, 118, -25, C.T, 'r']];
+  const conf = bits.map(([x, y, r, c, s]) => s === 'r'
+    ? `<rect x="${x - 5}" y="${y - 2}" width="10" height="4" rx="1" fill="${c}" transform="rotate(${r} ${x} ${y})"/>`
+    : `<circle cx="${x}" cy="${y}" r="3.5" fill="${c}"/>`).join('');
+  return `<svg viewBox="0 0 140 140" role="presentation" focusable="false">${conf}
+    <path d="M46 6 L68 6 L88 66 L66 66 Z" fill="${C.T}" ${STROKE}/><path d="M94 6 L72 6 L52 66 L74 66 Z" fill="${C.G}" ${STROKE}/>
+    <circle cx="70" cy="94" r="38" fill="${color}" stroke="${C.G}" stroke-width="2.5"/>
+    <circle cx="70" cy="94" r="30" fill="${C.CARD}" stroke="${C.G}" stroke-width="1.5"/>
+    <use href="#i-cup" x="56" y="68" width="28" height="28" color="${C.G}"/>
+    <text x="70" y="113" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="700" font-size="14" fill="${C.G}">${Number(n)}</text>
+  </svg>`;
+}
+
+function cameraSVG() {
+  return `<svg viewBox="0 0 160 120" role="presentation" focusable="false">
+    <g transform="rotate(-6 80 40)"><rect x="50" y="6" width="60" height="54" fill="${C.CARD}" ${STROKE}/><rect x="56" y="12" width="48" height="34" fill="${C.SAND}" ${STROKE} stroke-width="1.5"/><use href="#i-cup" x="72" y="20" width="16" height="16" color="${C.T}"/></g>
+    <rect x="22" y="48" width="116" height="64" rx="8" fill="${C.CARD}" ${STROKE} stroke-width="2.5"/>
+    <path d="M22 58 a8 8 0 0 1 8 -10 h100 a8 8 0 0 1 8 10 v4 h-116 z" fill="${C.T}" ${STROKE} stroke-width="2.5"/>
+    <circle cx="80" cy="86" r="21" fill="${C.SAND}" ${STROKE} stroke-width="2.5"/><circle cx="80" cy="86" r="12" fill="${C.G}"/><circle cx="76" cy="82" r="3" fill="${C.PAPER}"/>
+    <rect x="110" y="68" width="18" height="10" rx="2" fill="${C.PAPER}" ${STROKE} stroke-width="1.5"/><circle cx="34" cy="72" r="3.5" fill="${C.T}"/>
+  </svg>`;
+}
+
+function mokaSVG() {
+  return `<svg viewBox="0 0 100 100" role="presentation" focusable="false">
+    <path d="M26 94 H74 L70 60 H30 Z" fill="${C.TAN}" ${STROKE}/>
+    <rect x="28" y="55" width="44" height="6" fill="${C.G}" ${STROKE} stroke-width="1.5"/>
+    <path d="M30 55 L24 24 H76 L70 55 Z" fill="${C.SAND}" ${STROKE}/>
+    <path d="M24 24 L14 20 L24 33" fill="${C.SAND}" ${STROKE}/>
+    <path d="M24 24 Q50 8 76 24 Z" fill="${C.TAN}" ${STROKE}/><circle cx="50" cy="11" r="3.5" fill="${C.T}" ${STROKE} stroke-width="1.5"/>
+    <path d="M76 28 H85 Q95 28 93 42 Q91 54 73 49" fill="none" ${STROKE} stroke-width="3"/>
+  </svg>`;
+}
+
+function podiumSVG() {
+  const num = (x, y, t) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="700" font-size="20" fill="${C.G}">${t}</text>`;
+  return `<svg viewBox="0 0 160 112" role="presentation" focusable="false">
+    <rect x="52" y="44" width="56" height="60" fill="${C.SAND}" ${STROKE}/>
+    <rect x="8" y="62" width="44" height="42" fill="${C.TAN}" ${STROKE}/>
+    <rect x="108" y="74" width="44" height="30" fill="${C.TAN}" ${STROKE}/>
+    ${num(80, 80, 1)}${num(30, 90, 2)}${num(130, 96, 3)}
+    <use href="#i-cup" x="66" y="12" width="28" height="28" color="${C.T}"/>
+    <path d="M38 28 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z M122 34 l1.5 4 4 1.5 -4 1.5 -1.5 4 -1.5 -4 -4 -1.5 4 -1.5z" fill="${C.T}"/>
+    <path d="M0 104 H160" stroke="${C.G}" stroke-width="2.5"/>
+  </svg>`;
+}
+
+function beansRow(target) {
+  target.replaceChildren(use('i-bean', 22), use('i-bean', 22), use('i-bean', 22));
+}
+
+/* ---------- Almacenamiento: IndexedDB ---------- */
+const state = { visits: new Map(), slots: new Map(), filter: 'all', q: '', tab: 'cafes', rankBy: 'general' };
+let idb = null;
+function openDB() {
+  return new Promise((resolve, reject) => {
+    if (!('indexedDB' in window)) return reject(new Error('sin IndexedDB'));
+    let req;
+    try { req = indexedDB.open('pasaporte-cafe', 2); } catch (e) { return reject(e); }
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains('visits')) db.createObjectStore('visits', { keyPath: 'id' });
+      if (!db.objectStoreNames.contains('slots')) db.createObjectStore('slots', { keyPath: 'n' });
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+    req.onblocked = () => reject(new Error('bloqueado'));
+  });
+}
+function idbAll(store) {
+  return new Promise((res, rej) => {
+    const r = idb.transaction(store, 'readonly').objectStore(store).getAll();
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  });
+}
+function idbWrite(store, fn) {
+  if (!idb) return Promise.resolve();
+  return new Promise((res, rej) => {
+    const t = idb.transaction(store, 'readwrite');
+    fn(t.objectStore(store));
+    t.oncomplete = () => res(); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error);
+  });
+}
+const idbPut = (store, rec) => idbWrite(store, s => s.put(rec));
+const idbDelete = (store, key) => idbWrite(store, s => s.delete(key));
+
+/* Registros viejos (una sola calificación) se convierten a las cuatro categorías. */
+function normVisit(r) {
+  const ratings = { ambiente: 0, cafe: 0, servicio: 0, general: 0 };
+  if (r.ratings && typeof r.ratings === 'object') for (const k of Object.keys(ratings)) ratings[k] = clampStar(r.ratings[k]);
+  else if (r.stars) ratings.general = clampStar(r.stars);
+  return {
+    id: r.id,
+    date: /^\d{4}-\d{2}-\d{2}$/.test(r.date) ? r.date : todayISO(),
+    ratings, note: String(r.note || '').slice(0, 400),
+    photo: r.photo instanceof Blob ? r.photo : null,
+    updatedAt: Number(r.updatedAt) || Date.now(),
+  };
+}
+function normSlot(s) {
+  const n = Number(s.n);
+  const name = String(s.name || '').trim().slice(0, 60);
+  if (!BASE.has(n) || name.length < 2) return null;
+  return { n, name, barrio: String(s.barrio || '').trim().slice(0, 40) || null, addr: String(s.addr || '').trim().slice(0, 80) || null, updatedAt: Number(s.updatedAt) || Date.now() };
+}
+
+/* El café que corresponde hoy a cada posición (el original o un reemplazo). */
+function cafeOf(n) {
+  const s = state.slots.get(n);
+  return s ? { n, name: s.name, barrio: s.barrio, addr: s.addr, swapped: true } : { ...BASE.get(n), swapped: false };
+}
+const allCafes = () => CAFES.map(c => cafeOf(c.n));
+const reserveFree = () => {
+  const used = new Set(allCafes().map(c => norm(c.name)));
+  return RESERVE.filter(r => !used.has(norm(r.name)));
+};
+
+/* Fotos: URLs para mostrar */
+const urls = new Map();
+function urlFor(id) {
+  const r = state.visits.get(id);
+  if (!r || !r.photo) return null;
+  let u = urls.get(id);
+  if (!u || u.blob !== r.photo) {
+    if (u) URL.revokeObjectURL(u.url);
+    u = { blob: r.photo, url: URL.createObjectURL(r.photo) };
+    urls.set(id, u);
+  }
+  return u.url;
+}
+function dropUrl(id) { const u = urls.get(id); if (u) { URL.revokeObjectURL(u.url); urls.delete(id); } }
+
+/* Achicar la foto: lado más largo 1280 px, JPEG */
+async function processPhoto(file) {
+  const MAX = 1280;
+  let src, w, h, cleanup = () => {};
+  try {
+    src = await createImageBitmap(file, { imageOrientation: 'from-image' });
+    w = src.width; h = src.height; cleanup = () => src.close && src.close();
+  } catch (e) {
+    const u = URL.createObjectURL(file);
+    const img = new Image();
+    img.src = u;
+    await img.decode();
+    src = img; w = img.naturalWidth; h = img.naturalHeight; cleanup = () => URL.revokeObjectURL(u);
+  }
+  const k = Math.min(1, MAX / Math.max(w, h));
+  const c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k));
+  c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
+  cleanup();
+  const blob = await new Promise(res => c.toBlob(res, 'image/jpeg', 0.82));
+  if (!blob) throw new Error('Foto ilegible');
+  return blob;
+}
+
+/* ---------- Ventanas superpuestas ---------- */
+const stack = [];
+function openOverlay(build) {
+  clearTimeout(toastTimer); $('#toast').replaceChildren();
+  const lastFocus = document.activeElement;
+  const wrap = el('div', { class: 'overlay' });
+  const entry = { wrap, close: () => {} };
+  entry.close = () => {
+    const i = stack.indexOf(entry); if (i < 0) return;
+    stack.splice(i, 1); wrap.remove();
+    if (stack.length) stack[stack.length - 1].wrap.inert = false;
+    else { $('#shell').inert = false; document.body.style.overflow = ''; }
+    if (entry.onclose) entry.onclose();
+    if (lastFocus && lastFocus.focus && document.contains(lastFocus)) lastFocus.focus();
+  };
+  const panel = build(entry);
+  wrap.append(panel);
+  stack.forEach(e => { e.wrap.inert = true; });
+  stack.push(entry);
+  $('#shell').inert = true; document.body.style.overflow = 'hidden';
+  document.body.append(wrap);
+  const first = panel.querySelector('[data-autofocus]') || panel.querySelector('button, input, textarea, select');
+  if (first) first.focus({ preventScroll: true });
+  return entry;
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && stack.length) stack[stack.length - 1].close(); });
+
+function confirmBox(title, text, okLabel, danger) {
+  return new Promise(resolve => {
+    let answered = false;
+    const done = v => { if (!answered) { answered = true; resolve(v); } };
+    openOverlay(entry => {
+      entry.onclose = () => done(false);
+      return el('div', { class: 'dlg', role: 'alertdialog', 'aria-modal': 'true', 'aria-labelledby': 'cb-t' },
+        el('h2', { id: 'cb-t', text: title }),
+        el('p', { text }),
+        el('div', { class: 'actions' },
+          el('button', { class: 'btn' + (danger ? ' danger' : ''), type: 'button', onclick: () => { done(true); entry.close(); } }, okLabel),
+          el('button', { class: 'btn ghost', type: 'button', 'data-autofocus': true, onclick: () => entry.close() }, 'Cancelar')));
+    });
+  });
+}
+
+/* ---------- Pantalla ---------- */
+function renderHeader() {
+  const n = state.visits.size;
+  $('#count').textContent = n;
+  $('#fill').style.width = (n / 50 * 100) + '%';
+  $('#track').setAttribute('aria-valuenow', n);
+  const nextM = MILESTONES.find(m => n < m.n);
+  const left = nextM ? nextM.n - n : 0;
+  $('#next').textContent = nextM
+    ? `${left === 1 ? 'Falta' : 'Faltan'} ${cafesWord(left)} para ${nextM.name}.`
+    : '¡Los 50! Felicitaciones, experto en cafés de Buenos Aires.';
+  $('#medals').replaceChildren(...MILESTONES.map(m => {
+    const done = n >= m.n;
+    return el('li', { class: 'medal' + (done ? ' done' : ''), style: `--medal:${m.color}` },
+      el('span', { class: 'ring', 'aria-hidden': 'true' }, done ? use('i-cup', 30) : String(m.n)),
+      el('span', { class: 'mname' }, m.name),
+      el('span', { class: 'reward' }, done ? (m.reward || '¡Logrado!') : `${m.n} cafés`));
+  }));
+}
+
+function renderFilters() {
+  const n = state.visits.size;
+  const defs = [['all', 'Todos'], ['open', `Pendientes ${50 - n}`], ['done', `Visitados ${n}`]];
+  $('#filters').replaceChildren(...defs.map(([key, label]) =>
+    el('button', { class: 'chip', type: 'button', 'aria-pressed': String(state.filter === key), onclick: () => { state.filter = key; renderFilters(); renderList(); } }, label)));
+}
+
+function visitedLine(rec) {
+  const g = rec.ratings.general;
+  return `Visitado el ${fmtDate(rec.date)}${g ? ` · ★ ${g}` : ''}`;
+}
+function ratingsSpoken(rec) {
+  return RATE.filter(r => rec.ratings[r.key]).map(r => `${r.label} ${rec.ratings[r.key]} de 5`).join(', ');
+}
+
+function renderList() {
+  const q = norm(state.q);
+  const rows = allCafes().filter(c => {
+    const v = state.visits.has(c.n);
+    if (state.filter === 'open' && v) return false;
+    if (state.filter === 'done' && !v) return false;
+    if (q && !norm(`${c.name} ${c.addr || ''} ${c.barrio || ''}`).includes(q)) return false;
+    return true;
+  });
+  $('#none').hidden = rows.length > 0;
+  const rowLi = c => {
+    const rec = state.visits.get(c.n);
+    const meta = [c.addr, c.barrio].filter(Boolean).join(' · ') || 'Dirección no disponible';
+    let mark;
+    if (rec && rec.photo) mark = el('span', { class: 'mark' }, el('img', { src: urlFor(c.n), alt: '' }));
+    else if (rec) mark = el('span', { class: 'mark check', 'aria-hidden': 'true' }, icon('check'));
+    else mark = el('span', { class: 'mark empty', 'aria-hidden': 'true' }, use('i-cup', 26));
+    const spoken = rec ? `Visitado el ${fmtDate(rec.date)}. ${ratingsSpoken(rec)}` : null;
+    return el('li', {},
+      el('button', { class: 'row', type: 'button', onclick: () => openSheet(c.n), 'aria-label': `Café ${c.n}: ${c.name}${c.swapped ? ' (reemplazo)' : ''}${spoken ? '. ' + spoken : ''}` },
+        el('span', { class: 'num', 'aria-hidden': 'true' }, pad(c.n)),
+        el('span', {}, el('span', { class: 'name' }, c.name, c.swapped ? el('span', { class: 'tag' }, 'Reemplazo') : null), el('span', { class: 'meta' }, rec ? visitedLine(rec) : meta)),
+        mark));
+  };
+  const zoneLi = zi => {
+    const from = ZONES[zi][0], to = zi === ZONES.length - 1 ? 50 : ZONES[zi + 1][0] - 1;
+    let done = 0;
+    for (let k = from; k <= to; k++) if (state.visits.has(k)) done++;
+    return el('li', { class: 'zone' }, el('h3', {}, ZONES[zi][1]), el('span', { class: 'zc' }, `${done}/${to - from + 1}`));
+  };
+  const items = [];
+  let lastStart = 0;
+  for (const c of rows) {
+    const zi = ZONES.findIndex((z, i) => c.n >= z[0] && (i === ZONES.length - 1 || c.n < ZONES[i + 1][0]));
+    if (ZONES[zi][0] !== lastStart) { lastStart = ZONES[zi][0]; items.push(zoneLi(zi)); }
+    items.push(rowLi(c));
+  }
+  $('#list').replaceChildren(...items);
+}
+
+function renderWall() {
+  const withPhoto = [...state.visits.values()].filter(r => r.photo).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : b.updatedAt - a.updatedAt));
+  $('#wall-empty').hidden = withPhoto.length > 0;
+  $('#wall').replaceChildren(...withPhoto.map(r => {
+    const c = cafeOf(r.id);
+    const g = r.ratings.general;
+    return el('li', {}, el('button', { class: 'polaroid', type: 'button', onclick: () => openSheet(r.id), 'aria-label': `${c.name}, ${fmtDate(r.date)}` },
+      el('img', { src: urlFor(r.id), alt: '' }),
+      el('span', { class: 'cap' }, c.name),
+      el('span', { class: 'when' }, fmtDate(r.date) + (g ? ` · ★ ${g}` : ''))));
+  }));
+}
+
+/* Ranking: solo cafés visitados con calificación en la categoría elegida */
+const PODIUM = ['#9A7A1E', '#6F7F86', '#A8672F'];
+function miniStars(n) {
+  const wrap = el('span', { class: 'mini-stars', 'aria-hidden': 'true' });
+  for (let i = 1; i <= 5; i++) { const s = icon('star'); if (i <= n) s.classList.add('on'); wrap.append(s); }
+  return wrap;
+}
+function renderRanking() {
+  const key = state.rankBy, label = RATE.find(r => r.key === key).label;
+  $('#rank-opts').replaceChildren(...[RATE[3], RATE[0], RATE[1], RATE[2]].map(r => el('button', {
+    class: 'chip', type: 'button', 'aria-pressed': String(key === r.key),
+    onclick: () => { state.rankBy = r.key; renderRanking(); },
+  }, r.label)));
+  const recs = [...state.visits.values()];
+  const mean = r => { const v = RATE.map(x => r.ratings[x.key]).filter(x => x > 0); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0; };
+  const rated = recs.filter(r => r.ratings[key] > 0).sort((a, b) =>
+    b.ratings[key] - a.ratings[key] || mean(b) - mean(a) || (a.date < b.date ? -1 : a.date > b.date ? 1 : 0) || a.id - b.id);
+  const sig = r => `${r.ratings[key]}|${mean(r).toFixed(2)}`;
+  let rank = 0;
+  $('#rank-list').replaceChildren(...rated.map((r, i) => {
+    if (i === 0 || sig(r) !== sig(rated[i - 1])) rank = i + 1;
+    const c = cafeOf(r.id);
+    const parts = RATE.filter(x => r.ratings[x.key]).map(x => `${x.label} ${r.ratings[x.key]}`).join(' · ');
+    const top = rank <= 3;
+    return el('li', {}, el('button', { class: 'rk', type: 'button', onclick: () => openSheet(r.id), 'aria-label': `Puesto ${rank}: ${c.name}. ${label} ${r.ratings[key]} de 5.` },
+      el('span', { class: 'badge' + (top ? ' medal' : ''), style: top ? `--bg:${PODIUM[rank - 1]}` : null, 'aria-hidden': 'true' }, String(rank)),
+      el('span', {}, el('span', { class: 'name' }, c.name), el('span', { class: 'meta' }, parts)),
+      miniStars(r.ratings[key])));
+  }));
+  const unrated = recs.length - rated.length;
+  const note = $('#rank-note');
+  note.hidden = !(rated.length && unrated > 0);
+  note.textContent = unrated === 1 ? `1 café visitado todavía no tiene calificación de ${label}.` : `${unrated} cafés visitados todavía no tienen calificación de ${label}.`;
+  $('#rank-empty').hidden = rated.length > 0;
+  $('#rank-empty-text').textContent = recs.length
+    ? `Ningún café tiene calificación de ${label} todavía.`
+    : 'Todavía no hay calificaciones. Apenas carguen el primer café, el ranking aparece acá.';
+}
+
+function renderAll() { renderHeader(); renderFilters(); renderList(); renderWall(); renderRanking(); }
+
+function setTab(name) {
+  state.tab = name;
+  for (const b of document.querySelectorAll('.tab')) {
+    if (b.dataset.tab === name) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  }
+  $('#view-cafes').hidden = name !== 'cafes';
+  $('#view-wall').hidden = name !== 'wall';
+  $('#view-ranking').hidden = name !== 'ranking';
+  $('#view-backup').hidden = name !== 'backup';
+  if (name === 'wall') renderWall();
+  if (name === 'backup') storageInfo();
+  if (name === 'cafes') window.scrollTo(0, 0); else $('#view-' + name).scrollIntoView({ block: 'start' });
+}
+
+/* ---------- Detalle de un café ---------- */
+function openSheet(n) {
+  const c = cafeOf(n);
+  const rec = state.visits.get(n) || null;
+  const draft = {
+    date: rec ? rec.date : todayISO(),
+    ratings: rec ? { ...rec.ratings } : { ambiente: 0, cafe: 0, servicio: 0, general: 0 },
+    note: rec ? rec.note : '', photo: rec ? rec.photo : null, stagedUrl: null,
+  };
+
+  const photoArea = el('div', { class: 'photo-area' });
+  const photoBtns = el('div', { class: 'btns' });
+  const fileIn = el('input', { class: 'sr-only', id: 'f-photo', type: 'file', accept: 'image/*' });
+  const camLabel = el('label', { class: 'btn ghost', for: 'f-photo' }, use('i-camera', 22), el('span', {}));
+  const rmBtn = el('button', { class: 'btn ghost', type: 'button', onclick: () => { draft.photo = null; paintPhoto(); } }, 'Quitar foto');
+
+  function paintPhoto() {
+    photoArea.replaceChildren();
+    let src = null;
+    if (draft.photo) src = (rec && draft.photo === rec.photo) ? urlFor(n) : draft.stagedUrl;
+    if (src) photoArea.append(el('img', { src, alt: `Foto de ${c.name}` }));
+    else photoArea.append(use('i-camera', 44), el('span', { class: 'label', text: 'Foto' }));
+    camLabel.lastChild.textContent = draft.photo ? 'Otra foto' : 'Sacar o elegir foto';
+    rmBtn.hidden = !draft.photo;
+  }
+  fileIn.addEventListener('change', async () => {
+    const f = fileIn.files && fileIn.files[0];
+    fileIn.value = '';
+    if (!f) return;
+    try {
+      const blob = await processPhoto(f);
+      if (draft.stagedUrl) URL.revokeObjectURL(draft.stagedUrl);
+      draft.photo = blob; draft.stagedUrl = URL.createObjectURL(blob);
+      paintPhoto();
+    } catch (e) { toast('No se pudo leer la foto. Probá con otra.'); }
+  });
+
+  const rateRows = RATE.map(({ key, label }) => {
+    const btns = [1, 2, 3, 4, 5].map(i => el('button', {
+      class: 'star', type: 'button', 'aria-label': i === 1 ? '1 estrella' : `${i} estrellas`,
+      onclick: () => { draft.ratings[key] = draft.ratings[key] === i ? 0 : i; paint(); },
+    }, icon('star')));
+    const paint = () => btns.forEach((b, i) => { b.setAttribute('aria-pressed', String(draft.ratings[key] === i + 1)); b.classList.toggle('on', i < draft.ratings[key]); });
+    paint();
+    return el('div', { class: 'rate' + (key === 'general' ? ' total' : ''), role: 'group', 'aria-label': label },
+      el('span', { class: 'rate-name' }, label), el('div', { class: 'stars' }, btns));
+  });
+
+  const dateIn = el('input', { id: 'f-date', type: 'date', value: draft.date, max: '2100-12-31' });
+  dateIn.addEventListener('change', () => { draft.date = dateIn.value || todayISO(); });
+  const noteIn = el('textarea', { id: 'f-note', rows: '3', maxlength: '400', placeholder: '¿Qué tomaron? ¿Qué fue lo mejor?' });
+  noteIn.value = draft.note;
+  noteIn.addEventListener('input', () => { draft.note = noteIn.value; });
+
+  const saveBtn = el('button', { class: 'btn', type: 'button' }, rec ? 'Guardar cambios' : 'Guardar visita');
+  const actions = el('div', { class: 'actions' }, saveBtn);
+  if (rec) actions.append(el('button', { class: 'btn danger', type: 'button', onclick: async () => {
+    const ok = await confirmBox('¿Reiniciar la visita?', `Se borran la foto, la fecha, las calificaciones y la nota de «${c.name}».`, 'Reiniciar', true);
+    if (!ok) return;
+    try { await idbDelete('visits', n); } catch (e) { toast('No se pudo hacer.'); return; }
+    state.visits.delete(n); dropUrl(n);
+    sheetEntry.close(); renderAll(); toast('Visita reiniciada.');
+  } }, 'Reiniciar visita'));
+
+  saveBtn.addEventListener('click', async () => {
+    saveBtn.disabled = true;
+    const before = state.visits.size;
+    const next = { id: n, date: draft.date || todayISO(), ratings: { ...draft.ratings }, note: draft.note.trim(), photo: draft.photo, updatedAt: Date.now() };
+    try { await idbPut('visits', next); }
+    catch (e) { toast('No se pudo guardar. ¿Hay espacio en el celular?'); saveBtn.disabled = false; return; }
+    state.visits.set(n, next);
+    sheetEntry.close(); renderAll();
+    const hit = MILESTONES.find(m => before < m.n && state.visits.size >= m.n);
+    if (hit) showMilestone(hit); else toast(`«${c.name}» guardado.`);
+    requestPersist();
+  });
+
+  const swapBtn = !rec ? el('button', { class: 'linkbtn', type: 'button', onclick: () => openSwap(n, () => sheetEntry.close()) }, '¿Cerró? Cambiar este café') : null;
+
+  const sheetEntry = openOverlay(entry => {
+    entry.onclose = () => { if (draft.stagedUrl) URL.revokeObjectURL(draft.stagedUrl); };
+    paintPhoto();
+    photoBtns.append(camLabel, rmBtn);
+    return el('div', { class: 'sheet', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'sh-t' },
+      el('div', { class: 'sheet-head' },
+        el('span', { class: 'num', 'aria-hidden': 'true' }, pad(n)),
+        el('div', {}, el('h2', { id: 'sh-t', text: c.name }),
+          el('p', { class: 'meta', text: [c.addr, c.barrio].filter(Boolean).join(' · ') || 'Dirección no disponible' }),
+          el('a', { class: 'maplink', href: mapsUrl(c), target: '_blank', rel: 'noopener' }, 'Abrir en el mapa'),
+          swapBtn ? el('div', {}, swapBtn) : null),
+        el('button', { class: 'x', type: 'button', 'aria-label': 'Cerrar', onclick: () => entry.close() }, icon('close'))),
+      el('div', { class: 'photo' }, photoArea, photoBtns, fileIn),
+      el('div', { class: 'field' }, el('label', { class: 'label', for: 'f-date' }, 'Fecha'), dateIn),
+      el('div', { class: 'field' }, el('span', { class: 'label' }, 'Calificación'), el('div', { class: 'rates' }, rateRows)),
+      el('div', { class: 'field' }, el('label', { class: 'label', for: 'f-note' }, 'Nota'), noteIn),
+      actions);
+  });
+}
+
+/* ---------- Cambiar un café por otro ---------- */
+function openSwap(n, afterSwap) {
+  const cur = cafeOf(n), base = BASE.get(n);
+  const free = reserveFree().sort((a, b) => a.name.localeCompare(b.name, 'es'));
+  const sel = el('select', { id: 'sw-sel' },
+    el('option', { value: '', disabled: true, selected: true }, 'Elegí un café…'),
+    free.length ? el('optgroup', { label: 'Sugerencias' }, free.map(r => el('option', { value: r.id }, `${r.name} · ${r.barrio}`))) : null,
+    el('option', { value: '__custom' }, 'Otro café (escribir a mano)'));
+  const nameIn = el('input', { id: 'sw-name', type: 'text', maxlength: '60', autocomplete: 'off' });
+  const addrIn = el('input', { id: 'sw-addr', type: 'text', maxlength: '80', autocomplete: 'off' });
+  const barrioIn = el('input', { id: 'sw-barrio', type: 'text', maxlength: '40', autocomplete: 'off' });
+  const custom = el('div', { class: 'actions', hidden: true },
+    el('div', { class: 'field' }, el('label', { class: 'label', for: 'sw-name' }, 'Nombre'), nameIn),
+    el('div', { class: 'field' }, el('label', { class: 'label', for: 'sw-addr' }, 'Dirección (opcional)'), addrIn),
+    el('div', { class: 'field' }, el('label', { class: 'label', for: 'sw-barrio' }, 'Barrio (opcional)'), barrioIn));
+  const err = el('p', { class: 'err', role: 'alert', hidden: true });
+  const okBtn = el('button', { class: 'btn', type: 'button', disabled: true }, 'Cambiar café');
+
+  const valid = () => sel.value && (sel.value !== '__custom' || nameIn.value.trim().length >= 2);
+  const refresh = () => { custom.hidden = sel.value !== '__custom'; okBtn.disabled = !valid(); err.hidden = true; };
+  sel.addEventListener('change', refresh);
+  [nameIn, addrIn, barrioIn].forEach(i => i.addEventListener('input', refresh));
+
+  openOverlay(entry => {
+    okBtn.addEventListener('click', async () => {
+      let pick;
+      if (sel.value === '__custom') pick = { name: nameIn.value.trim(), barrio: barrioIn.value.trim() || null, addr: addrIn.value.trim() || null, custom: true };
+      else { const r = RESERVE.find(x => x.id === sel.value); pick = { name: r.name, barrio: r.barrio, addr: r.addr, custom: false }; }
+      const clash = allCafes().find(x => x.n !== n && norm(x.name) === norm(pick.name));
+      if (clash) { err.textContent = `«${clash.name}» ya está en tu lista (Nº ${clash.n}).`; err.hidden = false; return; }
+      okBtn.disabled = true;
+      const rec = normSlot({ n, ...pick, updatedAt: Date.now() });
+      try {
+        if (norm(rec.name) === norm(base.name)) { await idbDelete('slots', n); state.slots.delete(n); }
+        else { await idbPut('slots', rec); state.slots.set(n, rec); }
+      } catch (e) { toast('No se pudo cambiar.'); okBtn.disabled = false; return; }
+      entry.close(); if (afterSwap) afterSwap(); renderAll(); toast(`Ahora el Nº ${n} es «${pick.name}».`);
+    });
+    const back = cur.swapped ? el('button', { class: 'btn ghost', type: 'button', onclick: async () => {
+      try { await idbDelete('slots', n); } catch (e) { toast('No se pudo cambiar.'); return; }
+      state.slots.delete(n); entry.close(); if (afterSwap) afterSwap(); renderAll(); toast(`Volvió «${base.name}».`);
+    } }, `Volver a «${base.name}»`) : null;
+    return el('div', { class: 'dlg', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'sw-t' },
+      el('h2', { id: 'sw-t', text: 'Cambiar café' }),
+      el('p', { text: `«${cur.name}» se reemplaza por otro café en el lugar Nº ${n}. Tus otras visitas no cambian.` }),
+      el('div', { class: 'field' }, el('label', { class: 'label', for: 'sw-sel' }, 'Nuevo café'), sel),
+      custom, err,
+      el('div', { class: 'actions' }, okBtn, back, el('button', { class: 'btn ghost', type: 'button', onclick: () => entry.close() }, 'Cancelar')));
+  });
+}
+
+function showMilestone(m) {
+  const n = state.visits.size;
+  openOverlay(entry => el('div', { class: 'dlg', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'ms-t' },
+    el('div', { class: 'art medal', 'aria-hidden': 'true' }, svgEl(medalSVG(m.color, m.n))),
+    el('p', { class: 'eyebrow' }, 'Hito'),
+    el('h2', { id: 'ms-t', text: `¡Nivel ${m.name}!` }),
+    el('p', { text: n >= 50 ? '¡Los 50 cafés! Felicitaciones, fue un gran recorrido.' : `Ya visitaste ${n} de 50 cafés.` }),
+    m.reward ? el('p', {}, el('b', {}, 'Tu premio: '), m.reward) : null,
+    el('button', { class: 'btn', type: 'button', 'data-autofocus': true, onclick: () => entry.close() }, 'Seguir')));
+}
+
+function showWelcome() {
+  const rules = [
+    'Un café por cada café: va por mi cuenta.',
+    'Vos elegís el orden.',
+    'Después de cada visita, cargá la foto, la fecha y las estrellas.',
+    'Los 50 cafés los visitamos juntos, solo nosotros dos.',
+  ];
+  const who = [GIFT.to && `Para ${GIFT.to}`, GIFT.from && `De ${GIFT.from}`].filter(Boolean).join(' · ');
+  openOverlay(entry => {
+    entry.onclose = () => lsSet('welcomed', '1');
+    return el('div', { class: 'dlg', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'w-t' },
+      el('div', { class: 'art', 'aria-hidden': 'true' }, svgEl(tableSVG())),
+      el('p', { class: 'eyebrow' }, 'Vale'),
+      el('h2', { id: 'w-t' }, '50 cafés. 50 cafecitos. Todo por mi cuenta.'),
+      who ? el('p', { class: 'label' }, who) : null,
+      el('ol', { class: 'rules' }, rules.map((t, i) => el('li', {}, el('b', {}, String(i + 1)), el('span', {}, t)))),
+      el('button', { class: 'btn', type: 'button', 'data-autofocus': true, onclick: () => entry.close() }, '¡Vamos!'));
+  });
+}
+
+/* ---------- Respaldo ---------- */
+async function storageInfo() {
+  let txt = '';
+  try {
+    if (navigator.storage && navigator.storage.estimate) {
+      const e = await navigator.storage.estimate();
+      txt = `Ocupado: ${((e.usage || 0) / 1048576).toFixed(1)} MB`;
+    }
+    if (navigator.storage && navigator.storage.persisted) {
+      const p = await navigator.storage.persisted();
+      txt += `${txt ? ' · ' : ''}Almacenamiento permanente: ${p ? 'sí' : 'no'}`;
+    }
+  } catch (e) { /* da igual */ }
+  $('#storage-info').textContent = txt;
+}
+function requestPersist() {
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().then(storageInfo, () => {}); } catch (e) { /* da igual */ }
+}
+const blobToDataURL = b => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(r.error); r.readAsDataURL(b); });
+function dataURLToBlob(u) {
+  const [h, b] = u.split(',');
+  const mime = (h.match(/^data:([^;]+)/) || [])[1] || 'image/jpeg';
+  const bin = atob(b); const arr = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  return new Blob([arr], { type: mime });
+}
+async function exportBackup() {
+  const btn = $('#b-export'); btn.disabled = true;
+  try {
+    const visits = [];
+    for (const r of [...state.visits.values()].sort((a, b) => a.id - b.id)) {
+      visits.push({ id: r.id, date: r.date, ratings: r.ratings, note: r.note, updatedAt: r.updatedAt, photo: r.photo ? await blobToDataURL(r.photo) : null });
+    }
+    const slots = [...state.slots.values()].sort((a, b) => a.n - b.n).map(s => ({ n: s.n, name: s.name, barrio: s.barrio, addr: s.addr, updatedAt: s.updatedAt }));
+    const blob = new Blob([JSON.stringify({ app: 'pasaporte-del-cafe', version: 2, exported: new Date().toISOString(), visits, slots })], { type: 'application/json' });
+    const file = new File([blob], `pasaporte-del-cafe-${todayISO()}.json`, { type: 'application/json' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file], title: 'Respaldo del Pasaporte del Café' }); toast('Respaldo compartido.'); return; }
+      catch (e) { if (e && e.name === 'AbortError') return; }
+    }
+    const a = el('a', { href: URL.createObjectURL(blob), download: file.name });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    toast('Respaldo guardado.');
+  } catch (e) { toast('No se pudo hacer el respaldo.'); }
+  finally { btn.disabled = false; }
+}
+async function importBackup(file) {
+  try {
+    const data = JSON.parse(await file.text());
+    if (!data || data.app !== 'pasaporte-del-cafe' || !Array.isArray(data.visits)) throw new Error('Formato');
+    const slots = Array.isArray(data.slots) ? data.slots.map(normSlot).filter(Boolean) : [];
+    const extra = slots.length ? ` y ${slots.length} ${slots.length === 1 ? 'café cambiado' : 'cafés cambiados'}` : '';
+    const ok = await confirmBox('¿Cargar el respaldo?', `El archivo tiene ${data.visits.length} registros${extra}. Los registros de los mismos cafés se reemplazan.`, 'Cargar respaldo', false);
+    if (!ok) return;
+    for (const s of slots) { await idbPut('slots', s); state.slots.set(s.n, s); }
+    let count = 0;
+    for (const v of data.visits) {
+      const id = Number(v.id);
+      if (!BASE.has(id)) continue;
+      const rec = normVisit({ ...v, id, photo: typeof v.photo === 'string' && v.photo.startsWith('data:image/') ? dataURLToBlob(v.photo) : null });
+      await idbPut('visits', rec); state.visits.set(id, rec); dropUrl(id); count++;
+    }
+    renderAll(); toast(`Se recuperaron ${count} registros.`);
+  } catch (e) { toast('Ese archivo no es un respaldo válido.'); }
+}
+
+/* ---------- Inicio ---------- */
+async function init() {
+  $('#hero').innerHTML = heroSVG();
+  $('#wall-art').replaceChildren(svgEl(cameraSVG()));
+  $('#moka-art').replaceChildren(svgEl(mokaSVG()));
+  $('#rank-art').replaceChildren(svgEl(podiumSVG()));
+  beansRow($('#beans-wall')); beansRow($('#beans-rank')); beansRow($('#beans-backup'));
+  for (const b of document.querySelectorAll('.tab')) b.addEventListener('click', () => setTab(b.dataset.tab));
+  $('#q').addEventListener('input', e => { state.q = e.target.value; renderList(); });
+  $('#b-export').addEventListener('click', exportBackup);
+  $('#b-import').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) importBackup(f); });
+  $('#b-rules').addEventListener('click', showWelcome);
+  renderAll();
+  try {
+    idb = await openDB();
+    for (const r of await idbAll('visits')) state.visits.set(r.id, normVisit(r));
+    for (const s of await idbAll('slots')) { const ns = normSlot(s); if (ns) state.slots.set(ns.n, ns); }
+  } catch (e) {
+    const b = $('#banner'); b.hidden = false;
+    b.textContent = 'Este navegador no permite guardar datos (¿modo privado?). Los registros se pierden al cerrar la página.';
+  }
+  renderAll();
+  if (!lsGet('welcomed')) showWelcome();
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) { /* da igual */ } }
+}
+init();
+})();
+</script>
+</body>
+</html>
